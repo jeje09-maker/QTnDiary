@@ -1,0 +1,10 @@
+{
+  "name": "qt-diary",
+  "version": "1.0.0",
+  "private": true,
+  "description": "로컬 브라우저에만 저장되는 QT & 일기 웹앱",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}
+

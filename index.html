@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QT - Diary</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-header">
+        <div class="logo">QT - Diary</div>
+        <div class="header-controls">
+          <input type="date" id="datePicker" />
+          <select id="weatherSelect">
+            <option value="">날씨 선택</option>
+            <option value="맑음">맑음</option>
+            <option value="구름">구름</option>
+            <option value="비">비</option>
+            <option value="눈">눈</option>
+            <option value="흐림">흐림</option>
+          </select>
+          <button id="newEntryBtn">새로 쓰기</button>
+          <button id="saveBtn" class="primary">저장</button>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="panel panel-left">
+          <h2>오늘의 QT</h2>
+          <div class="field">
+            <label for="qtTitle">제목</label>
+            <input id="qtTitle" type="text" placeholder="오늘 QT 제목을 적어 주세요" />
+          </div>
+
+          <div class="field">
+            <label for="qtBody">본문</label>
+            <textarea
+              id="qtBody"
+              rows="5"
+              placeholder="말씀 본문 또는 내용을 적어 주세요"
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="qtParagraphs">문단 나누기</label>
+            <textarea
+              id="qtParagraphs"
+              rows="4"
+              placeholder="묵상 내용을 문단별로 정리해 보세요"
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="qtMeditation">말씀 묵상</label>
+            <textarea
+              id="qtMeditation"
+              rows="4"
+              placeholder="오늘 말씀에서 주신 은혜를 적어 보세요"
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="qtPrayer">오늘의 기도</label>
+            <textarea
+              id="qtPrayer"
+              rows="4"
+              placeholder="오늘의 기도 제목을 적어 보세요"
+            ></textarea>
+          </div>
+        </section>
+
+        <section class="panel panel-right">
+          <h2>오늘의 일기</h2>
+
+          <div class="field read-only">
+            <label>날짜</label>
+            <div id="displayDate" class="pill"></div>
+          </div>
+
+          <div class="field read-only">
+            <label>날씨</label>
+            <div id="displayWeather" class="pill"></div>
+          </div>
+
+          <div class="field">
+            <label for="importantSchedule">중요한 일정</label>
+            <textarea
+              id="importantSchedule"
+              rows="3"
+              placeholder="오늘 있었던(또는 있을) 중요한 일들을 적어 보세요"
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="todayDiary">오늘의 일기</label>
+            <textarea
+              id="todayDiary"
+              rows="6"
+              placeholder="오늘 하루를 자유롭게 기록해 보세요"
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <label for="thanksPrayer">감사기도</label>
+            <textarea
+              id="thanksPrayer"
+              rows="4"
+              placeholder="하루를 돌아보며 감사의 기도를 적어 보세요"
+            ></textarea>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span>모든 내용은 이 컴퓨터의 브라우저(localStorage)에만 저장됩니다.</span>
+        <button id="exportBtn">내보내기(JSON)</button>
+        <label class="import-label">
+          불러오기(JSON)
+          <input type="file" id="importInput" accept="application/json" hidden />
+        </label>
+      </footer>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
+
